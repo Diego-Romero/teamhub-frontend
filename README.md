@@ -1,40 +1,59 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TeamHub Frontend
+
+A synthetic Next.js project management application built for evaluating AI code review tools.
+
+## Purpose
+
+This repo is part of a test harness for benchmarking AI-powered code review tools. It contains a clean, working baseline on `main` and 5 feature branches that simulate realistic pull requests — some with intentionally planted issues of varying subtlety, and one clean control branch.
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (Pages Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **State/Data**: TanStack Query (React Query)
+- **Forms**: React Hook Form + Zod
+- **Charts**: Recharts
+- **i18n**: next-i18next
+- **Testing**: Jest + React Testing Library
+
+## Project Structure
+
+```
+src/
+  components/
+    layout/          # Sidebar, AppLayout
+    pages/           # Feature pages (dashboard, projects, tasks, members)
+    ui/              # Reusable UI primitives (button, input, table, dialog, etc.)
+  hooks/             # useAuth, useCurrentOrg
+  lib/               # Utils, constants, auth mock, API request helpers
+  pages/             # Next.js pages + BFF API routes
+  types/             # Shared TypeScript type definitions
+  i18n/              # Translation files
+tests/               # Jest test suites
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # Start dev server on http://localhost:3000
+npm run build   # Production build
+npm test        # Run test suite (23 tests)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## PR Branches
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+| Branch | Category | Description |
+|--------|----------|-------------|
+| `feat/webhook-config-and-api-keys` | Security | Webhook config UI, API key management, auth client |
+| `feat/task-board-drag-drop` | Logic | Kanban drag-and-drop board, task reordering |
+| `feat/analytics-dashboard-charts` | Performance | Enhanced dashboard charts, member grid |
+| `feat/member-invitation-refactor` | Code Quality | Member invitation flow, role management |
+| `feat/project-archival-bulk` | Clean Control | Project archive/bulk-archive dialogs |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Notes
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Auth is mocked with hardcoded dev tokens (no real credentials)
+- BFF API routes proxy to a backend service (see [teamhub-api](../teamhub-api))
+- All branches build and pass tests against the baseline
